@@ -16,7 +16,6 @@ env/
 ENV/
 
 # Generated output
-cards/
 media/
 *.apkg
 
