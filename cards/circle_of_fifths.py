@@ -1,5 +1,6 @@
 from cards.base import CardGenerator, CardModel
 from content import CIRCLE_OF_FIFTHS
+from music import interval_above
 
 CARD_CSS = (
     '.card { font-family: sans-serif; font-size: 24px; '
@@ -39,13 +40,38 @@ class CircleOfFifthsCards(CardGenerator):
                     ),
                     'Answer': f'<b>{prev_note}</b> &larr; {note} &rarr; <b>{next_note}</b>',
                     'Note': note,
+                    'Direction': 'adjacent',
+                },
+            )
+
+        for major in CIRCLE_OF_FIFTHS:
+            minor = interval_above(major, 'M6')
+            yield (
+                f'cof-rel-minor-{_slug(major)}',
+                {
+                    'Question': f'What is the relative minor of <b>{major} major</b>?',
+                    'Answer': f'<b>{minor} minor</b>',
+                    'Note': major,
+                    'Direction': 'major->minor',
+                },
+            )
+            yield (
+                f'cof-rel-major-{_slug(minor)}',
+                {
+                    'Question': f'What is the relative major of <b>{minor} minor</b>?',
+                    'Answer': f'<b>{major} major</b>',
+                    'Note': minor,
+                    'Direction': 'minor->major',
                 },
             )
 
     def label(self, stable_id, fields):
-        note = fields['Note']
-        i = CIRCLE_OF_FIFTHS.index(note)
-        n = len(CIRCLE_OF_FIFTHS)
-        prev_note = CIRCLE_OF_FIFTHS[(i - 1) % n]
-        next_note = CIRCLE_OF_FIFTHS[(i + 1) % n]
-        return f'{prev_note:>3}  <-  {note:>3}  ->  {next_note:>3}'
+        if fields.get('Direction') == 'adjacent':
+            note = fields['Note']
+            i = CIRCLE_OF_FIFTHS.index(note)
+            n = len(CIRCLE_OF_FIFTHS)
+            prev_note = CIRCLE_OF_FIFTHS[(i - 1) % n]
+            next_note = CIRCLE_OF_FIFTHS[(i + 1) % n]
+            return f'{prev_note:>3}  <-  {note:>3}  ->  {next_note:>3}'
+        answer = fields['Answer'].replace('<b>', '').replace('</b>', '')
+        return f'{fields["Direction"]:>14}  {fields["Note"]:>3}  ->  {answer}'

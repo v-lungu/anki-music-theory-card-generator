@@ -49,3 +49,32 @@ CHORD_QUALITIES = [
     ('m9',   'minor 9th',           ['minor 3rd', 'perfect 5th', 'minor 7th', 'major 9th']),
     ('add9', 'major add9',          ['major 3rd', 'perfect 5th', 'major 9th']),
 ]
+
+# (music21 interval code, display name). Tritone uses A4 (the diatonic raised
+# 4th of the major scale) rather than d5.
+INTERVALS = [
+    ('m2', 'minor 2nd'),
+    ('M2', 'major 2nd'),
+    ('m3', 'minor 3rd'),
+    ('M3', 'major 3rd'),
+    ('P4', 'perfect 4th'),
+    ('A4', 'tritone'),
+    ('P5', 'perfect 5th'),
+    ('m6', 'minor 6th'),
+    ('M6', 'major 6th'),
+    ('m7', 'minor 7th'),
+    ('M7', 'major 7th'),
+]
+
+# (mode, characteristic chord, accidentals vs parallel major)
+# Listed brightest to darkest. Chord symbols include the mode's color tone
+# so the chord <-> mode mapping is 1-to-1.
+MODES = [
+    ('Lydian',     'maj7♯11', '♯4'),
+    ('Ionian',     'maj7',         'none'),
+    ('Mixolydian', '7',            '♭7'),
+    ('Dorian',     'm13',          '♭3, ♭7'),
+    ('Aeolian',    'm7♭13',   '♭3, ♭6, ♭7'),
+    ('Phrygian',   'm7♭9',    '♭2, ♭3, ♭6, ♭7'),
+    ('Locrian',    'm7♭5',    '♭2, ♭3, ♭5, ♭6, ♭7'),
+]

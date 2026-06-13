@@ -1,10 +1,23 @@
 import os
 
-from music21 import clef, key, note, pitch, stream
+from music21 import clef, interval, key, note, pitch, stream
 
 
 def _pretty(p: pitch.Pitch) -> str:
     return p.name.replace('-', 'b')
+
+
+def interval_above(tonic_display: str, interval_code: str) -> str:
+    """Return the display note name a given interval above the tonic.
+
+    Examples:
+        ('C',  'M3') -> 'E'
+        ('Eb', 'P5') -> 'Bb'
+        ('F#', 'A4') -> 'B#'
+    """
+    root = pitch.Pitch(tonic_display.replace('b', '-'))
+    result = root.transpose(interval.Interval(interval_code))
+    return _pretty(result)
 
 
 def describe_accidentals(tonic: str) -> str:
